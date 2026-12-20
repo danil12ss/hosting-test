@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Проверка хостинга</title>
+<style>
+*{box-sizing:border-box}body{display:grid;place-items:center;margin:0;min-height:100vh;min-height:100svh;background:#f1f4f3;color:#192f30;font:17px/1.5 system-ui,sans-serif;padding:18px}
+main{width:min(100%,560px);background:white;border:1px solid #dae4de;border-radius:24px;padding:clamp(24px,6vw,48px);box-shadow:0 16px 60px #1733340a}
+header{display:flex;gap:12px;align-items:center;color:#126650;font-weight:600;font-size:16px}
+svg{width:36px;height:36px;flex:none}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.12;letter-spacing:-.035em;margin:32px 0 16px}
+dl{margin:28px 0 4px}dt{color:#526968;font-size:16px;border-top:1px solid #e1ebe6;padding-top:16px}dd{margin:4px 0 16px;font-weight:600;overflow-wrap:anywhere}dd:last-child{margin:4px 0 0}p{margin:0;color:#475f60}
+</style></head>
+<body><main>
+<header><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#d7f6e9"/><path d="m10 18 5 5 11-11" fill="none" stroke="#126650" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>Проверка хостинга</header>
+<h1 id="state">Проверочная страница</h1>
+<p id="desc">Включите JavaScript, чтобы увидеть адрес и тип подключения.</p>
+<dl><dt>Адрес страницы</dt><dd id="host">—</dd><dt>Подключение</dt><dd id="protocol">—</dd></dl>
+</main>
+<script>
+const local = !['https:', 'http:'].includes(location.protocol);
+const set = (id, text) => { document.getElementById(id).textContent = text; };
+set('state',local ? 'Файл открыт локально' : 'Страница доступна');
+set('desc',local ? 'Для проверки хостинга откройте ссылку, которую выдал сервис после загрузки.' : 'Это тестовая страница. Сверьте адрес ниже с тем, который вы проверяете.');
+set('host',local ? 'Локальный файл' : location.host);
+set('protocol',local ? 'Без подключения к хостингу' : location.protocol === 'https:' ? 'HTTPS' : 'HTTP без шифрования');
+</script></body></html>
